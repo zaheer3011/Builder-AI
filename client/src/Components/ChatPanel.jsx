@@ -24,7 +24,7 @@ const ChatPanel = ({messages, onSend, loading}) => {
             {
                 messages.map((msg, i) => {
                     return <div key={i}>
-                        <div className="flex gap-2.5 items-start">
+                        <div className="flex gap-2.5 item-start">
                             <div className="shrink-0 w-6 h-6 rounded-md flex items-center justify-center mt-9.5 bg-zinc-50">
                                 {msg.role === "user" ? (
                                     <UserIcon size={14} className="text-zinc-700" />

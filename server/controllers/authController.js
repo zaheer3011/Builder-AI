@@ -1,10 +1,11 @@
-const User = require("../models/User");
+const User = require("../models/User.js");
 const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
 const JWT_SECRET = process.env.JWT_SECRET || "#newsecret";
 
-const setSessionCookies = (req, res, payload) => {
-  const token = jwt.sign(payload, JWT_SEcRET, { expiresIn: "30d" });
+const setSessionCookies = (res, payload) => {
+  const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "30d" });
   res.cookie("token", token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -24,7 +25,7 @@ async function register(req, res) {
 
     const trimmedEmail = email.toLowerCase().trim();
 
-    const existing = await User.findOne(trimmedEmail);
+    const existing = await User.findOne({ email: trimmedEmail });
     if (existing) {
       res
         .status(400)
@@ -38,11 +39,9 @@ async function register(req, res) {
       password,
     });
 
-    setSessionCookies;
-    (res, { userId: user._id.toString(), email: user.email });
+    setSessionCookies(res, { userId: user._id.toString(), email: user.email });
 
-    res.status;
-    (201).json({
+    res.status(201).json({
       user: {
         _id: user._id,
         name: user.name,
@@ -50,7 +49,7 @@ async function register(req, res) {
       },
     });
   } catch (err) {
-    console.error(err.message);
+    console.error(err);
     res.status(400).json({ error: err.message });
   }
 }
@@ -66,7 +65,7 @@ async function login(req, res) {
 
     const trimmedEmail = email.toLowerCase().trim();
 
-    const user = await User.findOne(trimmedEmail);
+    const user = await User.findOne({ email: trimmedEmail });
     if (!user) {
       res.status(404).json({ error: "Invalid email or password" });
       return;

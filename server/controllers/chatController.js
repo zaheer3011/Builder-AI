@@ -1,3 +1,4 @@
+const { Project } = require("../models/Project.js");
 const { reviseProject } = require("../services/ai.js");
 const { applyOperations } = require("../services/diff.js");
 
@@ -66,7 +67,7 @@ async function chat(req, res) {
     }));
 
     console.log(
-      `[AI] Revising project ${project._id}; "${prompt.slice(80)}..."` +
+      `[AI] Revising project ${project._id}; "${prompt.slice(0, 80)}..."` +
         `(${manifest.length} files, manifest ~${JSON.stringify(manifest).length} chars)`,
     );
 
@@ -96,8 +97,7 @@ async function chat(req, res) {
     // Update project in DB
 
     project.files = updatedFiles;
-    project.markModified;
-    ("files");
+    project.markModified("files");
     project.version += 1;
     project.status = "completed";
     project.messages.push({

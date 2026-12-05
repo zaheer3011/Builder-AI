@@ -1,7 +1,11 @@
+require("dotenv").config();
 const jwt = require("jsonwebtoken");
 
 function authMiddleWare(req, res, next) {
-  const token = req.cookies.token;
+  const token = req.cookies?.token;
+
+  console.log("Cookies : ", req.cookies);
+  console.log("Token : ", req.cookies?.token);
 
   if (!token) {
     res.status(401).json({ error: "Access denied. No session token provided" });
@@ -13,8 +17,8 @@ function authMiddleWare(req, res, next) {
     req.user = decoded;
     next();
   } catch (err) {
-    console.log(err.message);
-    res.status(400).json({ error: err.message });
+    console.log(err);
+    res.status(401).json({ error: err.message });
   }
 }
 
